@@ -1,0 +1,29 @@
+[
+  {
+    "data": {
+      "type": "file",
+      "id": "1111111111111111111111111111111111111111111111111111111111111111",
+      "attributes": {
+        "meaningful_name": "training-placeholder-a.bin",
+        "type_description": "data",
+        "size": 2048,
+        "last_analysis_stats": {"malicious": 0, "suspicious": 1, "undetected": 69, "harmless": 0}
+      }
+    },
+    "synthetic": true
+  },
+  {
+    "data": {
+      "type": "file",
+      "id": "2222222222222222222222222222222222222222222222222222222222222222",
+      "attributes": {
+        "meaningful_name": "training-placeholder-b.bin",
+        "type_description": "Win32 EXE",
+        "size": 53248,
+        "last_analysis_stats": {"malicious": 41, "suspicious": 3, "undetected": 26, "harmless": 0}
+      }
+    },
+    "synthetic": true
+  }
+]
+
