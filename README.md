@@ -16,6 +16,8 @@ A teaching repository for Master's students who want to become better programmer
 | Project | Suggested 20-30 h | Produce a reproducible applied-AI forensic investigation |
 
 ## Start here
+ 
+- Begin with the [step-by-step lab guide](START_HERE.md) and [workshop record](student/Lab_record.md).
 
 - Students: [`student/preparation.md`](student/preparation.md), then [`course-map.md`](course-map.md).
 - Instructors: [`instructor/guide.md`](instructor/guide.md) and [`instructor/run-of-show.md`](instructor/run-of-show.md).
@@ -62,7 +64,7 @@ VirusTotal work uses synthetic, VirusTotal-shaped metadata. Students may optiona
 assessment/   project brief, rubric, and knowledge checks
 data/         synthetic, non-sensitive teaching datasets
 docker/       optional local-model/fine-tuning extension
-instructor/   delivery guide, run sheets, and solution notes
+instructor/   public teaching guide and run sheets
 lectures/     two Markdown slide decks
 notebooks/    student starter notebooks
 readings/     four-hour guided reader
