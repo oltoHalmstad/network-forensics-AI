@@ -24,8 +24,9 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y graphviz tshark
-          python -m pip install python-docx
+          python -m pip install python-docx playwright
           python verify_lab.py
+          python check_ui.py
   containers:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -38,8 +39,9 @@ jobs:
       - name: Check Jupyter startup and authentication
         run: |
           docker compose up -d lab
-          curl --retry 20 --retry-delay 2 --retry-connrefused -fsS http://127.0.0.1:8888/login -o /dev/null
+          curl --retry 20 --retry-delay 2 --retry-all-errors -fsS http://127.0.0.1:8888/login -o /dev/null
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8888/api/contents)" = 403
+          docker compose exec -T lab python -c "from jupyter_server.serverapp import list_running_servers; from urllib.request import Request, urlopen; s=next(list_running_servers()); assert len(s['token']) >= 24; assert urlopen(Request('http://127.0.0.1:8888/api/contents',headers=dict(Authorization='token '+s['token']))).status==200"
       - run: docker compose --profile optional-lora run --rm lora
       - if: always()
         run: docker compose --profile optional-lora down
