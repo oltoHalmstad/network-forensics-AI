@@ -48,7 +48,7 @@ docker compose up --build lab
 
 Use the generated localhost URL from the terminal. The Linux x86-64 image runs as a non-root user and saves edits in a named volume. Download your work before changing versions. Stop with `docker compose down`. The optional LoRA image checks CPU packages offline after the build. No model is downloaded.
 
-Then open the Jupyter URL shown in the terminal. The core course does not require an LLM API key.
+The core course does not require an LLM API key.
 
 ## Responsible use boundary
 

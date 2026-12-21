@@ -5,7 +5,7 @@ from collections import Counter
 ROOT=Path(__file__).resolve().parent
 PROFILES=json.loads((ROOT/'profiles.json').read_text())
 DEMO='5829f3b8cc67f9a74ce1df77b946d447b7759396094ed010a1dfc0e956e6bb4a'
-FIELDS="""frame.number frame.time_epoch frame.len eth.src eth.dst ip.src ip.dst ipv6.src ipv6.dst tcp.srcport tcp.dstport udp.srcport udp.dstport tcp.stream tcp.flags.syn tcp.flags.ack dns.flags.response dns.qry.name dns.a dns.aaaa http.host http.request.method http.request.uri tls.handshake.extensions_server_name dhcp.option.hostname ntlmssp.auth.hostname ntlmssp.auth.username kerberos.CNameString x509sat.uTF8String _ws.col.Protocol""".split()
+FIELDS="""frame.number frame.time_epoch frame.len eth.src eth.dst ip.src ip.dst ipv6.src ipv6.dst tcp.srcport tcp.dstport udp.srcport udp.dstport tcp.stream tcp.flags dns.flags dns.qry.name dns.a dns.aaaa http.host http.request.method http.request.uri tls.handshake.extensions_server_name dhcp.option.hostname ntlmssp.auth.hostname ntlmssp.auth.username kerberos.CNameString x509sat.uTF8String _ws.col.Protocol""".split()
 def utc(t):
     return dt.datetime.fromtimestamp(float(t),dt.timezone.utc).isoformat(timespec='microseconds').replace('+00:00','Z')
 def digest(p):
@@ -38,6 +38,8 @@ def tshark(path,meta):
     if not set(FIELDS[:3])<=set(use): raise ValueError('TShark field registry incomplete.')
     meta['missing']=[k for k in FIELDS if k not in use]
     cmd=['tshark','-n','-r',str(path),'-T','fields','-E','escape=y','-E','occurrence=a']
+    if not {'tcp.flags','dns.flags'} <= set(use):
+        raise ValueError('TCP and DNS flag fields are required.')
     for k in use: cmd+=['-e',k]
     with subprocess.Popen(cmd,stdout=subprocess.PIPE,text=True,errors='replace') as p:
         try:
@@ -45,7 +47,16 @@ def tshark(path,meta):
                 parts=line.rstrip('\n').split('\t')
                 if len(parts)!=len(use): raise ValueError('Unexpected TShark field count.')
                 row=dict(zip(use,parts))
-                yield [row.get(k,'') for k in FIELDS]
+                # Numeric masks avoid version-specific Boolean field formatting.
+                def bit(field, mask):
+                    value = row.get(field, '').split(',')[0].strip()
+                    if not value:
+                        return ''
+                    flags = int(value, 16 if value.lower().startswith('0x') else 10)
+                    return '1' if flags & mask else '0'
+                yield ([row.get(k,'') for k in FIELDS[:14]] +
+                       [bit('tcp.flags', 0x02), bit('tcp.flags', 0x10), bit('dns.flags', 0x8000)] +
+                       [row.get(k,'') for k in FIELDS[16:]])
             if p.wait(): raise ValueError('TShark could not finish. Check the terminal and capture.')
         finally:
             if p.poll() is None: p.kill()

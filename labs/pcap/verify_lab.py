@@ -1,7 +1,7 @@
-import os,tempfile,subprocess,http.client,json,urllib.parse
+import sys,os,tempfile,subprocess,http.client,json,urllib.parse
 from pathlib import Path
 with tempfile.TemporaryDirectory() as h:
- p=subprocess.Popen([__import__('sys').executable,'lab.py','--no-browser'],stdout=subprocess.PIPE,env=dict(os.environ,HOME=h))
+ p=subprocess.Popen([sys.executable,'lab.py','--no-browser'],stdout=subprocess.PIPE,env=dict(os.environ,HOME=h))
  try:
   url=urllib.parse.urlsplit(p.stdout.readline().decode().strip())
   def call(path,body=None,code=200,origin='http://'+url.netloc):
@@ -35,7 +35,11 @@ with tempfile.TemporaryDirectory() as h:
   if shutil.which('tshark'):
    k2=call('upload?profile=practice',Path('practice.pcap').read_bytes())
    assert call(k2+'/frames')['count']==7
-   assert call(k2+'/frames?kind=SYN')['count']==3
+   decoded=call(k2+'/frames')['rows']
+   assert [r['f'] for r in decoded if r['syn']]==[5,6,7],decoded
+   assert call(k2+'/frames?kind=DNS')['count']==4,decoded
+   assert len(call(k2+'/summary')['names'])==4,decoded
+   assert call(k2+'/summary')['timing'][0][4:6]==[30,30],decoded
    print('TShark integration passed')
   else:print('SKIP: TShark missing')
   print('Practice, local server, evidence, log and Word checks passed')
