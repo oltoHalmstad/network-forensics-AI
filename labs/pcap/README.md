@@ -1,4 +1,7 @@
 # Optional workshop 3 • PCAP Lab 3.0
+
+Start with the [student guide](Student_Guide.md) or [printable PDF](Student_Guide.pdf). Copy the [evidence sheet](Evidence_sheet.md) and check the [capture hashes](PCAPLab3_SHA256.txt).
+
 Allow 90 minutes. Use a disposable Kali VM, a non-administrator account and only approved evidence. On a clean image install Python 3.11+, python3-docx, tshark, wireshark and graphviz. Decline live capture privileges. Use the system Python for this separate lab. Remove network adapters, shared folders, clipboard and drag-and-drop before introducing evidence. Take a clean snapshot.
 
 From this directory run:

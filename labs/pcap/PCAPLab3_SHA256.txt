@@ -1,0 +1,4 @@
+a38267943a7bf3b0e445d7e51cb0a68b3dee797d67081bc9a033f73d079c0f50  2024-11-26-traffic-analysis-exercise.pcap
+e59db1c07c6fdefafa0abdbca03248c341cdc36c09c34753204d3162802a3586  2025-01-22-traffic-analysis-exercise.pcap
+f755444d0b6eac847e07b73dea0774084b232d8577f536547a12f39b959d7833  2026-01-31-traffic-analysis-exercise.pcap
+3dc470f5490ec15b4024c513e87c67e0b17caeae2a2ce3d83541be24ef407e61  2026-02-28-traffic-analysis-exercise.pcap
