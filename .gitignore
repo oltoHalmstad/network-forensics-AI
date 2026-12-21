@@ -7,3 +7,8 @@ __pycache__/
 artifacts/*
 !artifacts/.gitkeep
 
+*.pcapng
+*.pcap
+!labs/pcap/practice.pcap
+PCAPLab3-Cases/
+*.db

@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PCAP Lab 3.0 • Incident workbook</title><link rel="stylesheet" href="style.css">
+<header><div><b class="brand">◈ &nbsp; PCAP Lab</b><span>3.0 &nbsp; / &nbsp; Network forensics</span></div><small>● &nbsp; LOCAL SESSION</small></header>
+<main>
+<div class="bar" id="tools"><select id="cases" aria-label="Saved cases"></select><button id="new">＋ New investigation</button></div>
+<div role="status" id="status"></div>
+<section id="intro"><small>MASTER’S PROGRAMME &nbsp; / &nbsp; INCIDENT WORKBOOK</small><h1>Choose an investigation</h1>
+<p>Use an instructor-approved capture in a disconnected VM. Exercise briefs are based on Malware-Traffic-Analysis.net. Case files are supplied separately.</p>
+<div id="cards"></div>
+<div class="bar"><button id="demo">Try seven practice frames</button><button id="open" class="primary">Open PCAP or PCAPNG →</button><input id="file" type="file" hidden accept=".pcap,.pcapng,.cap"></div>
+<p>Uncompressed files up to 1 GiB. Never open malware samples or follow addresses from a capture.</p></section>
+<div id="work" hidden>
+<small id="engine"></small><h1 id="title"></h1><p id="brief"></p><div id="hash"></div>
+<nav><button>Overview</button><button>Timeline</button><button>Logs</button><button>Workbook</button><button>Report</button></nav>
+<section id="overview">
+<div id="stats"></div>
+<div class="bar"><input id="focus" placeholder="Exact IP address" aria-label="Focus on IP"><button id="filter">Focus map & timeline</button><button id="clear">Show all</button></div>
+<div class="grid"><article><h2>Traffic relationships</h2><p id="scope"></p><a id="graph" target="_blank" rel="noopener"><img id="map" alt="Directed traffic between IP addresses"></a><p>Green marks the exercise LAN. Each arrow shows transport, destination port, frame count and first frame number. Select the image to enlarge.</p></article>
+<article><h2>Protocol mix</h2><p>Top 12 by IP frame count</p><div id="protocols"></div><hr><h3>Investigate</h3><div id="shortcuts"></div></article></div>
+<article><h2>Names and endpoints</h2><p>Up to 16 frequent associations. An IP focus restricts the source or destination of the packet. DNS co-occurrence can include unrelated addresses. Click a frame to check it.</p><a id="namegraph" target="_blank" rel="noopener"><img id="namemap" alt="DNS, HTTP and TLS relationships"></a><div id="nametable"></div></article>
+<article><h2>Repeated TCP attempts</h2><p>At least three initial SYNs per source, destination and port. Gaps use the first 101 attempts. Retransmissions and scheduled jobs can look periodic.</p><div id="timing"></div></article>
+<article><h2>Frequent connections</h2><p>Choose an IP to focus the investigation or a frame to inspect it.</p><div id="pairs"></div></article></section>
+<section id="timeline" hidden><article>
+<div class="bar"><input id="query" placeholder="IP, MAC, user, name, UTC or #frame" aria-label="Search"><select id="kind" aria-label="Category"></select><button id="find" class="primary">Search</button><button id="reset">Reset</button></div>
+<label>Attach evidence to <select id="question"></select></label>
+<p id="count"></p><div id="rows"></div><div class="bar"><button id="prev">← Previous</button><button id="next">Next →</button></div></article></section>
+<section id="logs" hidden><article><h2>Compare external observations</h2>
+<p>Use instructor-approved Suricata EVE alerts or Zeek connection logs in JSON Lines format. The app checks both directions of the five-tuple within one second. A supplied frame must also agree. Review every candidate in Wireshark.</p>
+<button id="addlog">Import metadata</button><input id="logfile" type="file" hidden><p id="logcount"></p><div id="logrows"></div><div class="bar"><button id="lp">← Previous</button><button id="ln">Next →</button></div></article></section>
+<section id="book" hidden><article><div class="bar"><h2>Exercise questions</h2><button class="primary" id="save">Save workbook</button></div><p>Record evidence and uncertainty. Use “Find frames” to select supporting observations. Never infer a person’s name from an account alone.</p><div id="notes"></div></article></section>
+<section id="report" hidden><article><div class="bar"><h2>Incident report</h2><div><button id="word">Word</button> <button id="json">Evidence JSON</button> <button class="primary" id="print">Print / Save PDF</button></div></div><div id="paper"></div><h3>Case overview · top 16 directed groups</h3><img id="reportmap" alt="Case overview"><img id="reportnames" alt="Names and endpoints"><p>DNS co-occurrence alone does not establish a connection. Transport, destination port, count and first frame. Green indicates the exercise LAN. Frequency alone does not establish intent.</p></article></section>
+</div><footer>PCAP Lab 3.0 &nbsp; · &nbsp; Case data remains under ~/PCAPLab3-Cases. Save before closing. Keep the VM disconnected.</footer>
+</main><script src="app.js"></script></html>

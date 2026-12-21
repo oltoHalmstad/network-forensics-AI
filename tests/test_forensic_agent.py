@@ -15,7 +15,9 @@ class ForensicAgentTests(unittest.TestCase):
             agent.run(plan)
         results = agent.run(plan, approved=True)
         self.assertEqual(len(results), 2)
-        self.assertEqual(len(agent.audit), 2)
+        self.assertEqual(len(agent.audit), 3)
+        self.assertEqual(agent.audit[0].outcome, "approval_required")
+        self.assertEqual([entry.tool for entry in agent.audit[1:]], ["build_timeline", "extract_claims"])
 
     def test_untrusted_text_is_data_not_instruction(self):
         agent = BoundedAgent(load_events(DATA))

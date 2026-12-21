@@ -17,7 +17,7 @@ The fictional Northbridge University SOC wants a screening model to prioritize n
 
 | Time | Activity | Checkpoint |
 |---:|---|---|
-| 00:00-00:20 | Briefing, roles, environment | `pytest -q` passes |
+| 00:00-00:20 | Briefing, roles, environment | `python -m pytest -q` passes |
 | 00:20-00:55 | Evidence and data audit | Data card notes |
 | 00:55-01:30 | Split, baseline, pipeline | Leakage test |
 | 01:30-01:40 | GenAI PAIR micro-exercise | AI-use log row |
@@ -31,7 +31,7 @@ The fictional Northbridge University SOC wants a screening model to prioritize n
 ## Lab 1: Environment and evidence audit (55 minutes)
 
 1. Create a branch named `workshop-1-<team>` and record the starting commit.
-2. Run `pytest -q` and record Python/package versions.
+2. Run `python -m pytest -q` and record Python/package versions.
 3. Inspect `data/README.md` and `data/flows.csv` without editing the source file.
 4. In `notebooks/01_flow_classifier.ipynb`, identify the unit of analysis, target, identifiers, time/group field, feature meanings, class balance, duplicates, missing values, and implausible values.
 5. Calculate a SHA-256 digest of the input file and record it in the notebook.
@@ -144,11 +144,11 @@ Peer review: underline every claim that lacks a code output, evidence ID, cited 
 
 | Symptom | Check |
 |---|---|
-| `ModuleNotFoundError: src` | Start Jupyter from repository root |
+| `ModuleNotFoundError: src` | Open the complete course folder and restart the kernel |
 | OneHotEncoder fails on a new service | Confirm `handle_unknown="ignore"` |
 | Unrealistically perfect score | Check identifiers, duplicates, split design, and synthetic patterns |
 | Different result | Confirm seed, package versions, and untouched source data |
-| Docker port occupied | Change host side, e.g. `8890:8888` |
+| Docker port occupied | Change host side, e.g. `127.0.0.1:8890:8888` |
 
 ## Cleanup
 

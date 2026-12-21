@@ -1,6 +1,6 @@
 # Applied AI Programming for Network Forensics
 
-A GitHub-ready teaching repository for Master's students who want to become better programmers while using generative AI responsibly in cybersecurity and digital-forensics work.
+A teaching repository for Master's students who want to become better programmers while using generative AI responsibly in cybersecurity and digital-forensics work.
 
 ## Course at a glance
 
@@ -24,13 +24,19 @@ A GitHub-ready teaching repository for Master's students who want to become bett
 - Assessment: [`assessment/project-brief.md`](assessment/project-brief.md) and [`assessment/rubric.md`](assessment/rubric.md).
 - Sources and version status: [`REFERENCES.md`](REFERENCES.md).
 
+## Version 1.1.0
+
+See the [release notes](CHANGELOG.md). Use Python 3.12. On Linux x86-64, add `-c requirements-linux-py312.lock` to the pip install command for the tested dependency set. Run `python scripts/check_notebooks.py --kernel` to check both notebooks. In Workshop 2, review the plan before enabling ASK_FOR_APPROVAL and entering APPROVE. Default execution displays the denial and leaves the results empty.
+
+The [optional PCAP Lab 3.0 workshop](labs/pcap/README.md) runs separately in an isolated VM. It is outside the core Jupyter container.
+
 ## Quick start
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate                 # Windows: .venv\Scripts\activate
 python -m pip install -r requirements.txt
-pytest -q
+python -m pytest -q
 jupyter lab
 ```
 
@@ -39,6 +45,8 @@ Or use Docker:
 ```bash
 docker compose up --build lab
 ```
+
+Use the generated localhost URL from the terminal. The Linux x86-64 image runs as a non-root user and saves edits in a named volume. Download your work before changing versions. Stop with `docker compose down`. The optional LoRA image checks CPU packages offline after the build. No model is downloaded.
 
 Then open the Jupyter URL shown in the terminal. The core course does not require an LLM API key.
 
@@ -72,7 +80,7 @@ The bundled data are synthetic and intentionally small. They resemble common net
 
 ## Version and scope
 
-Course version: 1.0, 14 September 2026. Designed for a Master's programme in Network Forensics with multidisciplinary technical, scientific, social, and ethical perspectives. Examples are educational, not operational legal or compliance advice.
+Course version: 1.1.0, 21 December 2026. Designed for a Master's programme in Network Forensics with multidisciplinary technical, scientific, social, and ethical perspectives. Examples are educational, not operational legal or compliance advice.
 
 ## Licences
 

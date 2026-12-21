@@ -11,7 +11,7 @@ At 55 minutes, require a data audit before permitting model fit. At 100 minutes,
 Expected core run:
 
 ```bash
-pytest -q
+python -m pytest -q
 python -c "from src.flowlab import *; f=load_flows('data/flows.csv'); s=holdout_day(f); m=build_pipeline().fit(s.x_train,s.y_train); print(evaluate(m,s)['confusion_matrix'])"
 ```
 

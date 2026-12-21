@@ -18,12 +18,12 @@ Students have basic Python and supervised-ML familiarity. Docker is optional for
 ## Before the course
 
 1. Clone the repository into the learning platform and pin a release tag.
-2. Run `python scripts/check_repo.py` and `pytest -q` on the supported student platforms.
+2. Run `python scripts/check_repo.py` and `python -m pytest -q` on the supported student platforms.
 3. Decide which GenAI services are institutionally approved and publish data-handling rules.
 4. Decide whether GenAI use is required, optional, or replaced by peer review. The core outcomes do not depend on external access.
 5. Confirm local policy on plagiarism, authorship, data protection, and research ethics.
 6. Review accessibility needs and provide notebook HTML/PDF exports if required by the platform.
-7. Keep instructor solution notes in staff-only distribution if graded.
+7. Use fresh unseen cases for assessment. Historical solutions were public. Keep new marking notes in the private staff repository.
 
 ## Facilitation model
 

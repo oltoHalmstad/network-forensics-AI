@@ -19,7 +19,7 @@ Write down what one row represents, which field is the target, and which fields 
 
 ## 2. Install and verify (40 minutes)
 
-Required: Python 3.10 or newer, Jupyter Notebook or JupyterLab, and Git. Docker is recommended for a consistent environment and required only for the optional fine-tuning extension.
+Required: Python 3.12 (tested reference version), Jupyter Notebook or JupyterLab, and Git. Docker is recommended for a consistent environment and required only for the optional fine-tuning extension.
 
 Native installation:
 
@@ -29,7 +29,7 @@ git --version
 python -m venv .venv
 source .venv/bin/activate                 # Windows: .venv\Scripts\activate
 python -m pip install -r requirements.txt
-pytest -q
+python -m pytest -q
 ```
 
 Docker installation:
@@ -39,6 +39,8 @@ docker --version
 docker compose version
 docker compose up --build lab
 ```
+
+Use the generated localhost URL from the terminal. The Linux x86-64 image runs as a non-root user and saves edits in a named volume. Download your work before changing versions. Stop with `docker compose down`. The optional LoRA image checks CPU packages offline after the build. No model is downloaded.
 
 Expected: all tests pass. Record platform and versions in your lab notebook.
 
@@ -85,7 +87,7 @@ Read [`templates/ai-use-log.md`](../templates/ai-use-log.md). Bring one approved
 
 ## Bring to class
 
-- A working clone and passing `pytest -q` result.
+- A working clone and passing `python -m pytest -q` result.
 - Your Python and ML self-check notes.
 - One question about AI-assisted programming.
 - One proposed control for an agentic forensic workflow.

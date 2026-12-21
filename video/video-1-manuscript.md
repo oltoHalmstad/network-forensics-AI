@@ -109,7 +109,7 @@
 
 “AI assistance belongs in method disclosure. Identify the tool and version when available, data classification, purpose, whether output was used, how it was verified, and what you changed. You remain responsible for code and conclusions. A good log also reveals where AI improved learning and where it introduced review work.”
 
-**Demonstration:** run `pytest -q`; show a clean notebook restart/run-all; show `git diff` and `git status` without committing secrets or generated caches.
+**Demonstration:** run `python -m pytest -q`; show a clean notebook restart/run-all; show `git diff` and `git status` without committing secrets or generated caches.
 
 ## 58:00-60:00 | Close
 

@@ -1,6 +1,7 @@
 FROM python:3.12-slim
 WORKDIR /course
-COPY docker/requirements-lora.txt /tmp/requirements-lora.txt
-RUN python -m pip install --no-cache-dir -r /tmp/requirements-lora.txt
-COPY . .
-
+COPY docker/requirements-lora-linux-py312.lock /tmp/lora.lock
+RUN python -m pip install --no-cache-dir --no-deps torch==2.8.0+cpu --index-url https://download.pytorch.org/whl/cpu && python -m pip install --no-cache-dir -r /tmp/lora.lock && python -m pip check
+COPY docker/lora_smoke_test.py docker/
+RUN useradd --create-home student
+USER student

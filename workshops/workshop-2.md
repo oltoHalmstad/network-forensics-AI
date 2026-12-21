@@ -54,7 +54,7 @@ Open `src/forensic_agent.py` and identify:
 - denied action behavior;
 - separation of evidence and leads.
 
-Run the starter plan in `notebooks/02_forensic_agent.ipynb`. Inspect the JSON audit. Confirm the exact event IDs behind each lead.
+Review the printed plan, set ASK_FOR_APPROVAL to True and type APPROVE when prompted in `notebooks/02_forensic_agent.ipynb`. Inspect the JSON audit. Confirm the exact event IDs behind each lead.
 
 Control question: which decisions are deterministic here, and where could an LLM later be inserted without granting it authority?
 

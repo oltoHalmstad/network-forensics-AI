@@ -42,7 +42,7 @@
 
 “State consists of events and an audit list. The tool registry contains only filtering, timeline construction, and claim extraction. There is no shell, arbitrary URL fetch, email, or case modification. The run method requires explicit approval, checks a maximum step count, verifies the tool name against an allowlist, and records outcomes.”
 
-**Demonstration:** trace `ToolCall`, `AuditEntry`, and `BoundedAgent.run`. Run the notebook first with `APPROVED_BY_HUMAN = False`, observe the permission error, review the printed plan, then approve and run it.
+**Demonstration:** trace `ToolCall`, `AuditEntry`, and `BoundedAgent.run`. Run the notebook first with `APPROVED_BY_HUMAN = False`, observe the permission error, review the printed plan, then set ASK_FOR_APPROVAL to True and type APPROVE once.
 
 **Presenter:**
 
@@ -86,7 +86,7 @@
 
 “OWASP’s 2025 list gives application-level categories such as prompt injection, sensitive disclosure, improper output handling, excessive agency, and unbounded consumption. MITRE ATLAS organizes adversary behavior across predictive, generative, and agentic AI. NIST’s adversarial ML taxonomy adds terminology for attacker goals, capabilities, knowledge, and lifecycle stages. Use them as complementary lenses; do not claim exact mappings without a supported crosswalk.”
 
-**Demonstration:** complete the indirect prompt-injection row. Run `pytest -q`. Explain how `test_untrusted_text_is_data_not_instruction` demonstrates one bounded property, while acknowledging that it is not a general proof against all prompt injection.
+**Demonstration:** complete the indirect prompt-injection row. Run `python -m pytest -q`. Explain how `test_untrusted_text_is_data_not_instruction` demonstrates one bounded property, while acknowledging that it is not a general proof against all prompt injection.
 
 **Viewer task (3 minutes):** design a test for poisoned context that conflicts with a system record.
 
